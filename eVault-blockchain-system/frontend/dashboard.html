@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentinel eVault | My Records</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+<header class="navbar" style="background: url('assets/taskbar-bg.png') no-repeat center center; background-size: cover;">
+  <div class="logo">
+    <img src="assets/logo.png" alt="logo" style="width: 40px;">
+    <span>Sentinal eVault</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="upload.html">New Upload</a></li>
+      <li><a href="verify.html">Verify Asset</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="vault-header">
+    <h1>Your Secure Vault</h1>
+    <button class="btn-primary" onclick="window.location.href='upload.html'">+ Upload New Record</button>
+  </div>
+
+  <div class="glass-table-container">
+    <table class="vault-table">
+      <thead>
+        <tr>
+          <th>Document Name</th>
+          <th>Date Uploaded</th>
+          <th>Blockchain Hash</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Property_Deed_001.pdf</td>
+          <td>Oct 24, 2023</td>
+          <td><code class="hash">0x71C...a291</code></td>
+          <td><span class="status-sealed">Sealed</span></td>
+          <td><button class="btn-sm">View</button></td>
+        </tr>
+        <tr>
+          <td>Last_Will_Testament.pdf</td>
+          <td>Nov 12, 2023</td>
+          <td><code class="hash">0x94B...f102</code></td>
+          <td><span class="status-sealed">Sealed</span></td>
+          <td><button class="btn-sm">View</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

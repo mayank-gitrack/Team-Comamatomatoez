@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentinel eVault | Secure Legal Blockchain</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="stylesheet" href="./css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="./assets/logo.png" alt="Sentinel eVault Logo">
+    <span style="font-size: 19px;">Sentinel <br> eVault</span>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="upload.html">Upload</a></li>
+      <li><a href="verify.html">Verify</a></li>
+    </ul>
+  </nav>
+
+  <button class="btn-launch" onclick="openLogin()">Launch App</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      
+      <div class="hero-text">
+        <h1>
+          <span id="typing"></span><br>
+          <span class="brand"> SENTINEL eVAULT</span>
+        </h1>
+
+        <p>Decentralized, Blockchain-Powered eVault for Unparalleled Tamper-Proof Storage & Institutional-Grade Verification.</p>
+
+        <button class="btn-primary" onclick="window.location.href='upload.html'">
+          Start Now
+        </button>
+      </div>
+
+      <div class="hero-image">
+        <!-- 3D Blockchain Animation -->
+        <div class="blockchain">
+          <div class="cube"></div>
+          <div class="cube"></div>
+          <div class="cube"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="section-header">
+      <h2>How It Works</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="f-card">
+        <div class="icon">📥</div>
+        <h3>Upload & Encrypt</h3>
+        <p>Upload and encrypt your document with AES-256 military-grade encryption.</p>
+      </div>
+
+      <div class="f-card">
+        <div class="icon">⛓️</div>
+        <h3>Distributed Ledger</h3>
+        <p>Document hashes are stored across decentralized nodes for zero-point failure.</p>
+      </div>
+
+      <div class="f-card">
+        <div class="icon">📜</div>
+        <h3>Cryptographic Verification</h3>
+        <p>Instantly verify the authenticity and timestamp of any record.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+  <div class="modal-content glass">
+    <span class="close" onclick="closeLogin()">&times;</span>
+    <h2>Sign In</h2>
+    <p>Access your secure vault</p>
+    <input type="email" placeholder="Email Address">
+    <input type="password" placeholder="Password">
+    <button class="btn-primary" style="width: 100%;">Login</button>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
+
+<div id="uploadPanel" class="upload-panel">
+    <div class="panel-content">
+        <h2>Upload to Blockchain</h2>
+        <input type="file">
+        <button>Seal Document</button>
+        <button onclick="closePanel()">Close</button>
+    </div>
+</div>

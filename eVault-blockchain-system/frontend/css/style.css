@@ -1,0 +1,344 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #020617;
+  color: #e2e8f0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 🌌 Animated Grid Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+  z-index: -1;
+}
+
+@keyframes gridMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(60px); }
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(14px);
+  background: rgba(15, 23, 42, 0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.logo img {
+  height: 50px;
+}
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+nav a {
+  color: #cbd5f5;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00ffd5;
+}
+
+/* BUTTONS */
+.btn-primary, .btn-launch {
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7b61ff, #00ffd5);
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover, .btn-launch:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,255,213,0.4);
+}
+
+/* HERO */
+.hero {
+  padding: 100px 8%;
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-text h1 {
+  font-size: 52px;
+}
+
+.brand {
+  color: #62f0d9;
+  text-shadow: 0 0 15px rgba(0,255,213,0.7);
+}
+
+.hero-text p {
+  margin: 20px 0;
+  color: #94a3b8;
+}
+
+/* 🔗 BLOCKCHAIN NETWORK */
+.blockchain {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  perspective: 1200px;
+}
+
+/* Connection lines */
+.blockchain::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffd5, transparent);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulseLine 2s infinite ease-in-out;
+}
+
+@keyframes pulseLine {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* CUBES */
+.cube {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateCube 8s linear infinite, float 4s ease-in-out infinite alternate;
+}
+
+/* cube faces */
+.cube::before,
+.cube::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7b61ff, #00ffd5);
+  box-shadow: 0 0 30px rgba(0,255,213,0.6);
+}
+
+/* depth */
+.cube::after {
+  transform: translateZ(-40px);
+  filter: blur(10px);
+  opacity: 0.5;
+}
+
+/* glow core */
+.cube span {
+  position: absolute;
+  inset: 20%;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.cube:nth-child(2) { animation-delay: 0.5s; }
+.cube:nth-child(3) { animation-delay: 1s; }
+
+/* rotation */
+@keyframes rotateCube {
+  from { transform: rotateX(0) rotateY(0); }
+  to { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* float */
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}
+
+/* FEATURES */
+.features {
+  padding: 100px 8%;
+}
+
+.section-header h2 {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 60px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.f-card {
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.f-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(0,255,213,0.2), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.f-card:hover::before {
+  opacity: 1;
+}
+
+.f-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.f-card .icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.85);
+  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.modal-content {
+  padding: 30px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+}
+
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal input {
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.upload-panel {
+    position: fixed;
+    top: 0;
+    right: -100%; /* hidden initially */
+    width: 400px;
+    height: 100%;
+    background: rgba(20, 20, 40, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+    transition: 0.4s ease-in-out;
+    z-index: 1000;
+}
+
+.upload-panel.active {
+    right: 0; /* slide in */
+}
+
+.panel-content {
+    padding: 30px;
+    color: white;
+}
+
+.panel-content h2 {
+    margin-bottom: 20px;
+}
+
+.panel-content input {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.panel-content button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: linear-gradient(45deg, #00f0ff, #00ffa6);
+    border: none;
+    border-radius: 8px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
